@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Станция тепла и света</title>
+<meta name="description" content="Домашняя станция питания 24 В / 200 А·ч + APC 1100: свет, интернет, компьютер и электропростыня при отключениях. 12 000 грн.">
+<style>
+:root{
+  --warm:#FFB347; --warm2:#FF7A1A; --cream:#FFF1D6; --wbg:#FFF8EC; --wtext:#2A1C10; --wmuted:#6B5440; --wline:#EAD9BF;
+  --cold:#7FB8FF; --steel:#3A4E6B; --navy:#0A1222; --frost:#E8F4FF; --cbg:#0D1830; --cmuted:#9DB4D6;
+  --L:50%;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#140A03;color:var(--wtext);font:18px/1.6 "Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em;font-family:"Arial Black","Segoe UI Black",Impact,sans-serif;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,44px)}
+a{color:inherit}
+
+/* ===== верхняя плашка ===== */
+.top{position:fixed;inset:0 0 auto 0;height:56px;z-index:30;display:flex;pointer-events:none}
+.top .t{flex:1;display:flex;align-items:center;padding:0 22px;font-weight:900;font-size:14px;letter-spacing:.14em;text-transform:uppercase;pointer-events:auto;cursor:pointer;transition:opacity .3s}
+.top .tc{color:var(--frost);background:linear-gradient(90deg,rgba(10,18,34,.92),rgba(10,18,34,0))}
+.top .tw{justify-content:flex-end;color:#2A1300;background:linear-gradient(270deg,rgba(255,179,71,.95),rgba(255,179,71,0))}
+.top svg{width:18px;height:18px;margin:0 8px}
+
+/* ===== два лендинга ===== */
+.split{display:grid;grid-template-columns:minmax(0,1fr);position:relative}
+.col{grid-area:1/1;width:70%;transition:filter .4s}
+.col.c{justify-self:start;background:var(--cbg);color:var(--frost)}
+.col.w{justify-self:end;background:var(--wbg)}
+.col.dim{filter:saturate(.55) brightness(.7)}
+.inner{max-width:880px;margin:0 auto;padding:0 40px}
+.col.c .inner{max-width:900px}
+
+.divider{position:fixed;top:0;bottom:0;left:var(--L);width:4px;margin-left:-2px;z-index:20;background:linear-gradient(#7FB8FF,#FFB347);box-shadow:0 0 24px rgba(255,200,120,.7);pointer-events:none;transition:opacity .3s}
+.knob{position:absolute;top:50%;left:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:linear-gradient(90deg,#7FB8FF 50%,#FFB347 50%);border:4px solid #fff;box-shadow:0 6px 24px rgba(0,0,0,.45);display:grid;place-items:center}
+.knob svg{width:26px;height:26px}
+.hint{position:fixed;left:var(--L);bottom:24px;transform:translateX(-50%);z-index:21;background:rgba(0,0,0,.65);color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+
+/* ===== общие куски ===== */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero .txt{position:absolute;left:40px;right:40px;bottom:12%;max-width:560px}
+.hero h1{font-size:clamp(36px,4.6vw,64px);text-shadow:0 3px 18px rgba(0,0,0,.55)}
+.hero p{font-size:20px;text-shadow:0 2px 10px rgba(0,0,0,.7);margin:0 0 18px}
+.tag{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:99px;margin-bottom:14px}
+section{padding:80px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;border:0;border-radius:14px;padding:16px 24px;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:22px;height:22px}
+.btn-warm{background:linear-gradient(135deg,var(--warm),var(--warm2));color:#2A1300;box-shadow:0 10px 30px rgba(255,122,26,.45)}
+.btn-dark{background:#1B120B;color:var(--cream)}
+.btn-ice{background:rgba(127,184,255,.15);color:var(--frost);border:1px solid rgba(127,184,255,.5)}
+
+/* ===== ХОЛОД: лента карикатур ===== */
+.c .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,28,.92) 0%,rgba(5,12,28,.2) 50%,transparent 70%)}
+.c .hero .txt{z-index:2}
+.c .tag{background:rgba(127,184,255,.18);border:1px solid rgba(127,184,255,.5);color:var(--frost)}
+.strip{counter-reset:ep}
+.ep{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center;padding:56px 0;position:relative}
+.ep:nth-child(even){grid-template-columns:1fr 1.15fr}
+.ep:nth-child(even) .pic{order:2}
+.ep .pic{position:relative;border-radius:6px;overflow:hidden;border:6px solid var(--frost);box-shadow:0 20px 50px rgba(0,0,0,.5);transform:rotate(-1.4deg);transition:transform .4s}
+.ep:nth-child(even) .pic{transform:rotate(1.4deg)}
+.ep .pic:hover{transform:rotate(0) scale(1.02)}
+.ep .pic img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.ep .cap{counter-increment:ep}
+.ep .cap::before{content:"Эпизод " counter(ep);display:block;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--cold);margin-bottom:10px}
+.ep h3{font-size:clamp(24px,2.4vw,32px);color:#fff}
+.ep p{color:var(--cmuted);margin:0}
+.temp{display:inline-block;margin-top:14px;font-weight:900;font-size:15px;color:var(--cold);border:1px dashed rgba(127,184,255,.5);border-radius:8px;padding:4px 10px}
+.c .outro{text-align:center;padding:90px 0 110px}
+.c .outro h2{color:#fff}
+.c .outro p{color:var(--cmuted);max-width:520px;margin:0 auto 24px}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+
+/* ===== ТЕПЛО: продающая часть ===== */
+.w .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,16,0,.85) 0%,rgba(40,16,0,.25) 50%,transparent 70%)}
+.w .hero .txt{z-index:2;color:var(--cream);left:calc(20vw + 28px);max-width:430px;bottom:9%}
+.w .hero h1{font-size:clamp(30px,3.4vw,50px)}
+.w .tag{background:rgba(255,179,71,.22);border:1px solid rgba(255,179,71,.7);color:var(--cream)}
+.price-pill{display:inline-block;margin-left:14px;font-size:16px;color:var(--cream)}
+.lead{font-size:20px;color:var(--wmuted);max-width:720px}
+.card{background:#fff;border:1px solid var(--wline);border-radius:20px;padding:24px;box-shadow:0 6px 24px rgba(120,70,20,.07)}
+.card h3{font-size:22px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.loads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px}
+.load{background:#fff;border:1px solid var(--wline);border-radius:18px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.load svg{flex:0 0 38px;width:38px;height:38px;stroke:var(--warm2)}
+.load b{display:block;font-size:18px}
+.load .h{font-size:26px;font-weight:900;color:var(--warm2);line-height:1.1}
+.load .m{color:var(--wmuted);font-size:16px}
+.note{font-size:15px;color:var(--wmuted);margin-top:16px}
+.cmp{width:100%;border-collapse:collapse;margin-top:26px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 24px rgba(120,70,20,.07)}
+.cmp th,.cmp td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--wline);font-size:17px}
+.cmp th{background:#2A1606;color:var(--cream);font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.cmp td:first-child{font-weight:700}
+.cmp .yes{color:#1E8A3E;font-weight:800}.cmp .no{color:#B03A2E;font-weight:800}
+.choice{background:linear-gradient(180deg,#2A1606,#140A03);color:var(--cream)}
+.choice .card{background:rgba(255,241,214,.06);border-color:rgba(255,179,71,.25);color:var(--cream);box-shadow:none}
+.choice .card.best{background:linear-gradient(160deg,rgba(255,179,71,.28),rgba(255,122,26,.12));border-color:var(--warm)}
+.choice .num{font-size:14px;font-weight:800;letter-spacing:.12em;color:var(--warm)}
+.choice .lead{color:#E9D2B0}
+.photos{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:210px;gap:12px;margin-top:26px}
+.photos figure{margin:0;border-radius:16px;overflow:hidden;position:relative;background:#ddd}
+.photos figure:first-child{grid-row:span 2}
+.photos img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.photos figure:hover img{transform:scale(1.05)}
+.photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:15px}
+.specs{list-style:none;padding:0;margin:0}
+.specs li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--wline)}
+.specs li span:last-child{font-weight:700;text-align:right}
+.ai-card{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-top:26px}
+.ai-card img{border-radius:20px;box-shadow:0 20px 50px rgba(120,70,20,.25)}
+.seller{display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:center}
+.seller img{border-radius:20px;aspect-ratio:1;object-fit:cover;object-position:80% 18%}
+.player{position:relative;margin-top:30px;border-radius:22px;overflow:hidden;aspect-ratio:16/9;cursor:pointer;background:#000;box-shadow:0 24px 60px rgba(90,40,0,.35)}
+.player img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:brightness(.72)}
+.player:hover img{transform:scale(1.04);filter:brightness(.85)}
+.player::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,8,0,.85),transparent 55%);pointer-events:none}
+.p-play{position:absolute;left:50%;top:46%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(255,122,26,.95);color:#fff;display:grid;place-items:center;z-index:2;box-shadow:0 0 0 0 rgba(255,122,26,.7);animation:pulse 1.8s infinite;transition:transform .2s}
+.p-play svg{width:44px;height:44px;margin-left:6px}
+.player:hover .p-play{transform:scale(1.12)}
+@keyframes pulse{70%{box-shadow:0 0 0 26px rgba(255,122,26,0)}100%{box-shadow:0 0 0 0 rgba(255,122,26,0)}}
+.p-badge{position:absolute;top:16px;left:16px;z-index:2;background:rgba(0,0,0,.6);color:#fff;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px}
+.p-badge{color:#fff}.p-badge::first-letter{color:#FF4D4D}
+.p-cap{position:absolute;left:24px;right:24px;bottom:30px;z-index:2;color:var(--cream);font-size:16px}
+.p-cap b{display:block;font-family:"Arial Black","Segoe UI Black",Impact,sans-serif;font-size:clamp(20px,2.4vw,30px);color:#fff}
+.p-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.25);z-index:2}
+.p-bar i{display:block;width:4%;height:100%;background:#FF7A1A}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+details{background:#fff;border:1px solid var(--wline);border-radius:16px;margin-top:12px;overflow:hidden}
+summary{cursor:pointer;padding:18px 22px;font-weight:800;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--warm2);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details .in{padding:0 22px 20px}
+details li{margin:6px 0}
+.warn{background:#FFF0E6;border-left:5px solid var(--warm2);padding:14px 18px;border-radius:10px;margin:12px 0}
+.buy{background:linear-gradient(135deg,#FFB347,#FF7A1A);color:#2A1300;border-radius:28px;padding:36px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
+.buy .big{font-size:clamp(44px,5.4vw,72px);font-weight:900;line-height:1}
+.order .p{font-size:28px;font-weight:900;color:var(--warm2)}
+
+/* ===== студия (на всю ширину) ===== */
+.studio{position:relative;z-index:25;background:radial-gradient(1200px 500px at 20% 0%,rgba(127,184,255,.18),transparent 60%),radial-gradient(1000px 500px at 85% 100%,rgba(255,122,26,.22),transparent 60%),#0A0F1C;color:#E6ECF8;padding:100px 0}
+.studio .inner{max-width:1100px}
+.studio h2{font-size:clamp(32px,4.2vw,56px);background:linear-gradient(90deg,#7FB8FF,#FFF1D6 50%,#FFB347);-webkit-background-clip:text;background-clip:text;color:transparent}
+.studio .lead{color:#B9C4DA}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:34px 0}
+.svc .card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#E6ECF8;box-shadow:none}
+.svc .card svg{width:40px;height:40px;stroke:#FFB347;margin-bottom:10px}
+.svc .card p{color:#B9C4DA;margin:0}
+.proof{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.proof span{font-size:15px;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:6px 14px;color:#DCE4F3}
+footer{background:#0A0F1C;color:#7E8AA3;text-align:center;font-size:14px;padding:0 16px 30px;position:relative;z-index:25}
+
+/* ===== телефон: вкладки вместо раздвижки ===== */
+@media (max-width:820px){
+  .top .t{font-size:12px;padding:0 14px}
+  .col{width:100%!important;clip-path:none!important;filter:none!important}
+  body[data-m="w"] .col.c, body[data-m="c"] .col.w{display:none}
+  .divider,.hint{display:none}
+  .inner{padding:0 16px}
+  .hero{height:86svh;min-height:540px}
+  .hero .txt,.w .hero .txt{left:16px;right:16px;max-width:none}
+  section{padding:56px 0}
+  .ep,.ep:nth-child(even){grid-template-columns:1fr;gap:18px;padding:36px 0}
+  .ep:nth-child(even) .pic{order:0}
+  .photos{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .photos figure:first-child{grid-column:span 2;grid-row:span 2}
+  .seller,.ai-card,.buy{grid-template-columns:1fr}
+  .seller img{max-width:200px}
+  .buy{padding:26px}
+  .cmp th,.cmp td{padding:8px 6px;font-size:14px}
+  .cmp th{font-size:12px;letter-spacing:0}
+  .hero h1,.w .hero h1{font-size:30px}
+  .loads{grid-template-columns:1fr}
+}
+/* ===== телефон: кнопки выбора ===== */
+.pick{display:none}
+@media (max-width:820px){
+  .top{display:none}
+  .pick{display:flex;position:fixed;left:12px;right:12px;z-index:40;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;border:0;font:inherit;text-align:left;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+  .pick b{display:block;font-family:"Arial Black","Segoe UI Black",Impact,sans-serif;font-size:18px;line-height:1.15}
+  .pick small{display:block;font-size:13px;opacity:.85;line-height:1.3}
+  .pick svg{flex:0 0 34px;width:34px;height:34px}
+  .pick .go{margin-left:auto;flex:0 0 22px;width:22px;height:22px}
+  .pick-cold{bottom:12px;color:#E8F4FF;background:linear-gradient(135deg,rgba(40,70,120,.92),rgba(10,18,34,.95));box-shadow:0 0 0 1px rgba(127,184,255,.6),0 10px 30px rgba(10,18,34,.5),inset 0 0 22px rgba(160,210,255,.25);backdrop-filter:blur(6px)}
+  .pick-cold::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 12% 30%,rgba(255,255,255,.35) 0 2px,transparent 3px),radial-gradient(circle at 70% 70%,rgba(255,255,255,.3) 0 1.5px,transparent 2.5px),radial-gradient(circle at 88% 20%,rgba(255,255,255,.3) 0 2px,transparent 3px);pointer-events:none}
+  .pick-warm{top:10px;color:#2A1300;background:linear-gradient(135deg,#FFB347,#FF7A1A);box-shadow:0 10px 30px rgba(255,122,26,.55);animation:glow 2.4s ease-in-out infinite}
+  @keyframes glow{50%{box-shadow:0 10px 40px rgba(255,160,60,.9)}}
+  body[data-m="w"] .pick-warm, body[data-m="c"] .pick-cold{transform:translateY(var(--hide));opacity:0;pointer-events:none}
+  .pick-warm{--hide:-140%} .pick-cold{--hide:140%}
+  body[data-m="w"]{padding-bottom:84px}
+  body[data-m="c"] .col.c .hero{padding-top:0}
+  body[data-m="c"] .col.c .hero .txt{bottom:8%}
+  .flash{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:0}
+  .flash.ice{background:radial-gradient(circle at 50% 100%,rgba(232,244,255,.95),rgba(127,184,255,.85) 60%,rgba(10,18,34,.9));animation:fl .7s ease}
+  .flash.sun{background:radial-gradient(circle at 50% 0%,rgba(255,241,214,.95),rgba(255,179,71,.85) 60%,rgba(255,122,26,.9));animation:fl .7s ease}
+  @keyframes fl{0%{opacity:0}40%{opacity:1}100%{opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-m="w">
+
+<div class="top">
+  <div class="t tc" data-go="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9"/></svg>Без станции</div>
+  <div class="t tw" data-go="w">Со станцией<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+</div>
+<button class="pick pick-cold" data-go="c" aria-label="Открыть холодную версию: выбираю сэкономить">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9M9 3l3 3 3-3M9 21l3-3 3 3"/></svg>
+  <span><b>Выбираю сэкономить</b><small>и посмотреть, как это — зима без света</small></span>
+  <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</button>
+<button class="pick pick-warm" data-go="w" aria-label="Вернуться в тёплую версию: выбираю комфорт">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  <span><b>Выбираю комфорт</b><small>свет, интернет и тепло — 12 000 грн</small></span>
+  <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</button>
+<div class="flash" id="flash"></div>
+<div class="divider" id="divider"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="#0A1222" stroke-width="2.5"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></div></div>
+<div class="hint" id="hint">Веди мышку: влево — холод, вправо — тепло</div>
+
+<main class="split" id="split">
+
+<!-- ================= ХОЛОД ================= -->
+<div class="col c" id="colC">
+  <header class="hero">
+    <img src="img/holod.jpg" alt="Квартира без света зимой: мужчина под одеялами греет кофе на газовой горелке">
+    <div class="txt">
+      <span class="tag">Зима без станции</span>
+      <h1>Свет отключили.<br>Опять.</h1>
+      <p>Хроники одной холодной квартиры. Листай вниз.</p>
+    </div>
+  </header>
+
+  <div class="inner strip">
+    <article class="ep"><div class="pic"><img src="img/k1.jpg" alt="Влад под горой одеял при свечах, у батареи стоит снеговик" loading="lazy"></div>
+      <div class="cap"><h3>Новый сосед</h3><p>Батарея холодная уже третий день. Зато у неё поселился снеговик, и ему тут нравится.</p><span class="temp">+4 °C в комнате</span></div></article>
+    <article class="ep"><div class="pic"><img src="img/k2.jpg" alt="Из крана вместо воды выходит сосулька" loading="lazy"></div>
+      <div class="cap"><h3>Утро бодрое</h3><p>Чистить зубы сосулькой — новый уровень закаливания.</p><span class="temp">+2 °C</span></div></article>
+    <article class="ep"><div class="pic"><img src="img/k3.jpg" alt="Влад пытается зарядить телефон от свечки, кот смотрит скептически" loading="lazy"></div>
+      <div class="cap"><h3>Зарядка от свечки</h3><p>Телефон сел. Кот уверен, что не сработает. Кот прав.</p><span class="temp">заряд 0 %</span></div></article>
+    <article class="ep"><div class="pic"><img src="img/k4.jpg" alt="Роутер вмёрз в лёд, Влад откалывает его ложкой" loading="lazy"></div>
+      <div class="cap"><h3>Интернет заморожен</h3><p>Буквально. Откапываем роутер ложкой, но без света он всё равно молчит.</p><span class="temp">Wi-Fi: нет</span></div></article>
+    <article class="ep"><div class="pic"><img src="img/k5.jpg" alt="Влад варит макароны на горелке, коты греются у огня" loading="lazy"></div>
+      <div class="cap"><h3>Ужин на троих котов</h3><p>Горелка — единственный тёплый предмет в квартире. Очередь из котов уже занята.</p><span class="temp">−1 °C на кухне</span></div></article>
+    <article class="ep"><div class="pic"><img src="img/k6.jpg" alt="Влад в шапке делает вид, что работает за выключенным ноутбуком" loading="lazy"></div>
+      <div class="cap"><h3>Удалёнка</h3><p>Делаем вид, что работаем. Ноутбук делает вид, что живой. Начальник не верит обоим.</p><span class="temp">дедлайн: вчера</span></div></article>
+    <article class="ep"><div class="pic"><img src="img/k7.jpg" alt="Новогодний стол при одной свече, салат в инее, шампанское с сосульками" loading="lazy"></div>
+      <div class="cap"><h3>Новый год</h3><p>Оливье с хрустящей корочкой льда. Шампанское охлаждать не нужно.</p><span class="temp">31 декабря, 23:59</span></div></article>
+    <article class="ep"><div class="pic"><img src="img/k8.jpg" alt="Влад спит в спальнике, рядом спит пингвин" loading="lazy"></div>
+      <div class="cap"><h3>Спокойной ночи</h3><p>Пингвин пришёл сам. Говорит, у нас как дома.</p><span class="temp">ночью −3 °C</span></div></article>
+  </div>
+
+  <div class="inner outro">
+    <h2>Надоело мёрзнуть?</h2>
+    <p>Посмотри, как та же зима выглядит со станцией. Просто веди мышку вправо.</p>
+    <a class="btn btn-ice" href="#" data-go="w">Хочу в тепло
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</div>
+
+<!-- ================= ТЕПЛО ================= -->
+<div class="col w" id="colW">
+  <header class="hero">
+    <img src="img/teplo.jpg" alt="Та же квартира со станцией: горит лампа, работает компьютер и роутер">
+    <div class="txt">
+      <span class="tag">Осталась 1 штука</span>
+      <h1>Свет, интернет и тепло, даже когда весь дом в темноте</h1>
+      <p>Включили — и работает. Двое-трое суток интернета и 16 часов тёплой постели без единой розетки. Пока у соседей свечки, у вас обычный вечер.</p>
+      <a class="btn btn-warm vid" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Смотреть видео сборки</a>
+      <span class="price-pill">В наличии · <b>12 000 грн</b></span>
+    </div>
+  </header>
+
+  <section>
+    <div class="inner">
+      <h2>Что она тянет, когда света нет</h2>
+      <p class="lead">Каждое отключение без станции — это потерянный рабочий день, холодная ночь и севший телефон. А здесь бесперебойник APC на 1100 ВА и два гелевых аккумулятора по 100 А·ч: 2,4 кВт·ч запаса. Этого хватит на:</p>
+      <div class="loads">
+        <div class="load"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><div><span class="h">30–60 раз</span><b>Зарядить телефон</b><span class="m">на 5000 мА·ч или ~10 пауэрбанков</span></div></div>
+        <div class="load"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 8V6M12 8V5M17 8V6M11 13h6"/></svg><div><span class="h">2–3 суток</span><b>Wi-Fi роутер</b><span class="m">интернет без перерыва</span></div></div>
+        <div class="load"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 10h18v8H3zM3 14h18M6 18v2M18 18v2"/></svg><div><span class="h">14–16 ч</span><b>Электропростыня</b><span class="m">~60 Вт: тёплая ночь и утро</span></div></div>
+        <div class="load"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2 19h20"/></svg><div><span class="h">12–14 ч</span><b>Ноутбук + роутер</b><span class="m">полный рабочий день</span></div></div>
+        <div class="load"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M9 20h6M12 16v4"/></svg><div><span class="h">8–9 ч</span><b>Компьютер-моноблок</b><span class="m">работа и стрим без розетки</span></div></div>
+        <div class="load"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M8 2l4 4 4-4"/></svg><div><span class="h">~10 ч</span><b>Телевизор + приставка</b><span class="m">кино в Новый год даже в блэкаут</span></div></div>
+      </div>
+      <p class="note">Оценка: зависит от вашей техники и состояния аккумуляторов. Оптимально 150–250 Вт, длительно не больше 500 Вт.</p>
+
+      <table class="cmp">
+        <tr><th>Во время отключения</th><th>Без станции</th><th>Со станцией</th></tr>
+        <tr><td>Свет</td><td class="no">свечки</td><td class="yes">лампы всю ночь</td></tr>
+        <tr><td>Интернет и связь</td><td class="no">пока не сядет телефон</td><td class="yes">роутер 2–3 суток</td></tr>
+        <tr><td>Работа</td><td class="no">отпросился</td><td class="yes">компьютер работает</td></tr>
+        <tr><td>Сон</td><td class="no">три одеяла и шапка</td><td class="yes">тёплая электропростыня</td></tr>
+        <tr><td>Новый год</td><td class="no">при одной свече</td><td class="yes">гирлянда и телевизор</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="choice">
+    <div class="inner">
+      <h2>12 000 грн этой зимой можно…</h2>
+      <p class="lead">Деньги всё равно уйдут. Вопрос, что останется у тебя в феврале.</p>
+      <div class="grid g3" style="margin-top:26px">
+        <div class="card"><div class="num">ВАРИАНТ 1</div><h3>Проесть на шаурму</h3><p>Около 80 шаурм. Вкусно, но через месяц не останется ничего.</p></div>
+        <div class="card"><div class="num">ВАРИАНТ 2</div><h3>Накрыть новогодний стол</h3><p>Один вечер праздника. А если свет выключат 31-го?</p></div>
+        <div class="card best"><div class="num">ВАРИАНТ 3</div><h3>Тепло всю зиму</h3><p>Свет, интернет, работа и тёплая постель при любых отключениях.</p><a class="btn btn-warm" href="#buy" style="margin-top:8px">Хочу тепло</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="inner">
+      <h2>Без фотошопа: живые фото</h2>
+      <p class="lead">Рисунки — для настроения. А вот та самая сборка, которую продаю.</p>
+      <div class="photos">
+        <figure><img src="img/foto_sborka.jpg" alt="Сборка целиком, подключён моноблок" loading="lazy"><figcaption>Сборка целиком, от неё работает моноблок</figcaption></figure>
+        <figure><img src="img/foto_apc.jpg" alt="APC Back-UPS RS 1100" loading="lazy"><figcaption>APC Back-UPS RS 1100</figcaption></figure>
+        <figure><img src="img/foto_ekran.jpg" alt="Экран зарядки с напряжением" loading="lazy"><figcaption>Экран зарядки: вольты видно сразу</figcaption></figure>
+        <figure><img src="img/foto_zaryadka20.jpg" alt="Зарядное устройство на аккумуляторе" loading="lazy"><figcaption>Заряжает, пока свет есть</figcaption></figure>
+        <figure><img src="img/novyi_god.jpg" alt="Рисунок: Новый год с гирляндой от станции" loading="lazy"><figcaption>А так она встречает Новый год</figcaption></figure>
+      </div>
+
+      <div class="ai-card">
+        <img src="img/kartochka.jpg" alt="Продающая карточка станции, сделанная нейросетью из фото" loading="lazy">
+        <div>
+          <h3>Карточка товара за пару минут</h3>
+          <p class="lead" style="font-size:18px">Эту карточку нарисовала нейросеть по нашим фото и описанию. Так же сделаем и для вашего товара.</p>
+          <ul class="specs">
+            <li><span>Бесперебойник</span><span>APC Back-UPS RS 1100</span></li>
+            <li><span>Аккумуляторы</span><span>2 × гель 12 В / 100 А·ч</span></li>
+            <li><span>Зарядка</span><span>с регулятором и экраном</span></li>
+            <li><span>Нагрузка</span><span>150–250 Вт, до 500 Вт</span></li>
+            <li><span>Вес</span><span>45–50 кг</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:26px">
+        <h3>Честно о состоянии</h3>
+        <p>Продаю ровно то, что на видео, в таком же виде. Собирал для себя и не доделал: нужна новая вилка (у старой плохой контакт) и клеммы-колечки на концы проводов. Сборка тяжёлая, забирать лучше вдвоём или на машине.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#FFF1D6">
+    <div class="inner seller">
+      <img src="img/teplo.jpg" alt="Влад, продавец">
+      <div>
+        <h2>Я Влад, не магазин</h2>
+        <p class="lead">Частное лицо. Собирал станцию для себя, чтобы работать, когда отключают свет. Сейчас другой проект, поэтому готов расстаться.</p>
+        <p>Покажу и включу при вас. Могу собрать под ваши задачи: мощнее или дольше.</p>
+      </div>
+    </div>
+    <div class="inner">
+      <div class="player" id="player" role="button" tabindex="0" aria-label="Смотреть видео: Влад показывает станцию, 3 минуты">
+        <img src="img/video_poster.jpg" alt="Кадр из видео: зарядка и аккумуляторы станции">
+        <span class="p-badge">● Живое видео · 3:01</span>
+        <span class="p-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="p-cap"><b>Смотрите, как она работает</b>Влад показывает сборку: что внутри, как заряжается, что можно подключать</span>
+        <span class="p-bar"><i></i></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="manual">
+    <div class="inner">
+      <h2>Инструкция: чтобы ничего не сгорело</h2>
+      <p class="lead">Нажмите на пункт, он раскроется.</p>
+      <details><summary>Сколько ватт можно подключать</summary><div class="in">
+        <div class="warn"><b>Главное правило:</b> длительно не больше 500 Вт, лучше всего 150–250 Вт. Так бесперебойник не перегревается и служит годами.</div>
+        <ul><li>Смотрите мощность на наклейке прибора (Вт / W) и складывайте всё, что включено одновременно.</li>
+        <li>Можно: роутер (10 Вт), LED-лампы (5–15 Вт), телефоны (10 Вт), ноутбук (40–90 Вт), моноблок или ПК (100–200 Вт), телевизор (60–120 Вт), электропростыня (40–80 Вт).</li>
+        <li>Нельзя: обогреватель, чайник, утюг, микроволновка, стиральная машина: они берут 1000–2000 Вт.</li></ul></div></details>
+      <details><summary>Как подключить и включить</summary><div class="in"><ol>
+        <li>Поставьте станцию на пол в проветриваемом месте, не накрывайте.</li>
+        <li>Проверьте клеммы: красный провод на «+», чёрный на «−», затянуты.</li>
+        <li>Включите бесперебойник кнопкой спереди, загорится зелёный индикатор.</li>
+        <li>Подключайте технику по одной, начиная с самой важной.</li></ol></div></details>
+      <details><summary>Как заряжать</summary><div class="in"><ul>
+        <li>Когда свет есть, зарядка сама заряжает аккумуляторы, на экране видно напряжение.</li>
+        <li>Гелевые аккумуляторы не любят разряд «в ноль»: заряжайте при первой возможности.</li>
+        <li>Ток зарядки умеренный (5–10 А), так аккумуляторы живут дольше.</li></ul></div></details>
+      <details><summary>Безопасность</summary><div class="in"><ul>
+        <li>Не замыкайте клеммы металлом, ток очень большой.</li>
+        <li>Подальше от воды и детей.</li>
+        <li>Сильно греется, пахнет или пищит без остановки: выключите и напишите мне.</li></ul></div></details>
+    </div>
+  </section>
+
+  <section id="buy" style="padding-top:10px">
+    <div class="inner">
+      <div class="buy">
+        <div>
+          <div style="font-weight:800;letter-spacing:.1em">В НАЛИЧИИ · ОДНА ШТУКА</div>
+          <div class="big">12 000 грн</div>
+          <p style="font-size:19px;margin:.6em 0 0">Сборка из видео: APC 1100 + 2 × 100 А·ч + зарядка.</p>
+          <ul style="margin:.8em 0 0;padding-left:1.2em;font-size:17px">
+            <li><b>Выгодно:</b> готовые заводские станции такой ёмкости стоят в разы дороже.</li>
+            <li><b>Без риска:</b> включу и покажу в работе до оплаты.</li>
+            <li><b>Просто:</b> подключили технику — и работает, инструкция ниже.</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+          <a class="btn btn-dark tg" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.5l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>Написать в Telegram</a>
+          <span>Отвечаю сам, без менеджеров.</span>
+        </div>
+      </div>
+      <h2 style="margin-top:46px">Или соберу под заказ</h2>
+      <div class="grid g2 order">
+        <div class="card"><h3>Компактная 12 В / 100 А·ч</h3><span class="p">7 000 грн</span><p>С зарядкой 5–10 А. Свет, роутер, телефоны, ноутбук, электропростыня: длительно 150–250 Вт.</p></div>
+        <div class="card"><h3>Мощная на 48 В</h3><span class="p">по запросу</span><p>Под ваши приборы и бюджет. Напишите, что хотите подключать, посчитаю.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<!-- ================= СТУДИЯ ================= -->
+<section class="studio" id="studio">
+  <div class="inner" style="margin:0 auto;padding:0 24px">
+    <h2>Эту страницу сделали мы</h2>
+    <p class="lead">Скажем честно: станции мы не продаём, это не наш бизнес. Эта сборка просто стала поводом показать, как мы работаем. Если нужна такая же станция, соберу под ваши задачи. А наше главное дело — делать так, чтобы ваш товар или услугу <b>увидели и купили</b>.</p>
+    <p class="lead" style="margin-top:-6px">Эта страница выросла из 8 фото с телефона и одного видео: продающий текст, 12 иллюстраций нейросетью, два лендинга в одном и раздвижка мышкой.</p>
+
+    <div class="svc">
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M7 12h6M7 15h4"/></svg><h3>Лендинги и сайты</h3><p>Продающие страницы с идеей, которые запоминают. Текст со словами, которые продают. Удобно с телефона.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>Ведение соцсетей</h3><p>YouTube, Telegram, Instagram, TikTok: контент-план, посты, оформление, регулярные публикации.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 6h16v12H4zM10 9l5 3-5 3z"/></svg><h3>Монтаж и нарезка видео</h3><p>Из длинной записи — динамичный ролик и пачка Shorts / Reels: лучшие моменты, субтитры, музыка.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><h3>Продвижение</h3><p>Названия, обложки, описания и теги по данным того, что реально набирает просмотры в вашей теме.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg><h3>Картинки и персонажи ИИ</h3><p>Фирменный герой, карикатуры, карточки товаров, обложки — в едином стиле.</p></div>
+      <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/></svg><h3>Автоматизация</h3><p>Автопостинг, боты Telegram, связка всех соцсетей одной ссылкой — чтобы работало без вас.</p></div>
+    </div>
+
+    <h3 style="font-size:24px;margin-top:10px">Что мы уже делаем каждый день</h3>
+    <div class="proof">
+      <span>Свой YouTube-канал: стримы, монтаж, Shorts</span><span>Telegram-канал с автопостингом</span><span>Ролики-комиксы с оживлёнными героями</span><span>Сайты для клиентов</span><span>Нарезка длинных видео в Shorts</span><span>Обложки и названия под алгоритмы</span>
+    </div>
+
+    <h3 style="font-size:24px">Как работаем</h3>
+    <div class="svc" style="margin-top:14px">
+      <div class="card"><h3 style="color:#FFB347">1. Пишете</h3><p>Расскажите, что продаёте и кому. Можно голосовым.</p></div>
+      <div class="card"><h3 style="color:#FFB347">2. Присылаете</h3><p>Фото с телефона, видео, пару слов о товаре. Больше ничего не нужно.</p></div>
+      <div class="card"><h3 style="color:#FFB347">3. Получаете</h3><p>Черновик страницы или роликов, правки до результата, который нравится.</p></div>
+    </div>
+    <a class="btn btn-warm tg" href="#" target="_blank" rel="noopener">Обсудить мой проект в Telegram</a>
+  </div>
+</section>
+<footer>Пример работы студии: лендинги, соцсети, монтаж. Станция — частное объявление. Цены в гривнах, декабрь 2026.</footer>
+
+<script>
+(function(){
+  var VIDEO_URL = "https://youtu.be/sIkb1E7sJA8";   // YouTube GTA6Neon, доступ по ссылке
+  var TG_URL    = "https://t.me/ZYWOJ";
+  // кнопки «Смотреть видео» ведут к плееру на странице
+  document.querySelectorAll('.vid').forEach(function(a){ a.removeAttribute('target'); a.href='#player';
+    a.addEventListener('click',function(e){ e.preventDefault(); var p=document.getElementById('player'); p.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(playVideo,700); }); });
+  function playVideo(){ var p=document.getElementById('player'); if(p.querySelector('iframe')) return;
+    p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/sIkb1E7sJA8?autoplay=1&rel=0" title="Видео: станция питания" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; p.style.cursor='default'; }
+  var pl=document.getElementById('player'); pl.addEventListener('click',playVideo); pl.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); playVideo(); } });
+  document.querySelectorAll('.tg').forEach(function(a){ if(TG_URL!=="#") a.href=TG_URL; });
+
+  var root=document.documentElement, body=document.body, split=document.getElementById('split'),
+      C=document.getElementById('colC'), W=document.getElementById('colW'),
+      hint=document.getElementById('hint'), div=document.getElementById('divider'),
+      mobile=matchMedia('(max-width:820px)'), cur=50, target=50, raf=null, touched=false;
+
+  function apply(p){                       // p = положение линии в % ширины окна (30..70)
+    var w=split.clientWidth, L=w*p/100, colW=w*0.7;
+    C.style.clipPath='inset(0 '+Math.max(0,colW-L)+'px 0 0)';
+    W.style.clipPath='inset(0 0 0 '+Math.max(0,L-(w-colW))+'px)';
+    root.style.setProperty('--L', L+'px');
+    C.classList.toggle('dim', p<45); W.classList.toggle('dim', p>55);
+  }
+  function step(){ cur+=(target-cur)*0.12; apply(cur); raf=Math.abs(target-cur)>0.05?requestAnimationFrame(step):null; }
+  function go(t){ target=Math.max(30,Math.min(70,t)); if(!raf) raf=requestAnimationFrame(step); }
+
+  document.addEventListener('mousemove',function(e){
+    if(mobile.matches) return;
+    var r=split.getBoundingClientRect(); if(e.clientY>r.bottom) return;   // студия — без раздвижки
+    if(!touched){touched=true; hint.style.opacity=0;}
+    var x=e.clientX/innerWidth;                                         // справа → тепло шире
+    go(30+ (1-x)*40);
+  });
+  // линия и подсказка видны только пока на экране два лендинга
+  addEventListener('scroll',function(){
+    var r=split.getBoundingClientRect(), on=r.bottom>innerHeight*0.5;
+    div.style.opacity=on?1:0; document.querySelector('.top').style.opacity=r.bottom>60?1:0; if(touched) hint.style.opacity=0; else hint.style.opacity=on?1:0;
+  },{passive:true});
+  addEventListener('resize',function(){ apply(cur); });
+
+  // телефон / кнопки: переключение сторон
+  document.querySelectorAll('[data-go]').forEach(function(el){
+    el.addEventListener('click',function(e){ e.preventDefault(); var s=el.dataset.go;
+      if(mobile.matches){ var f=document.getElementById('flash'); f.className='flash '+(s==='c'?'ice':'sun');
+        setTimeout(function(){ body.dataset.m=s; scrollTo({top:0}); },260); setTimeout(function(){ f.className='flash'; },720); } else { touched=true; hint.style.opacity=0; go(s==='w'?30:70); } });
+  });
+
+  // приглашение: линия покачивается, пока не тронули
+  var t0=performance.now();
+  (function idle(t){ if(touched||mobile.matches){ return; } cur=42+Math.sin((t-t0)/1000)*7; apply(cur); requestAnimationFrame(idle); })(t0);
+  apply(42);
+})();
+</script>
+</body>
+</html>
