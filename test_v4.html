@@ -181,6 +181,11 @@ footer{background:#0A0F1C;color:#7E8AA3;text-align:center;font-size:14px;padding
   .c .hero::after{background:linear-gradient(180deg,rgba(5,12,28,.9) 0%,rgba(5,12,28,.25) 38%,transparent 55%)}
   .c .hero .txt{top:24px;bottom:auto}
   .w .hero img{object-position:72% 50%}
+  .w .hero .txt{bottom:5%}
+  .w .hero h1{font-size:25px!important}
+  .w .hero p{display:none}
+  .w .hero .tag{font-size:11px;margin-bottom:10px}
+  .w .hero .btn{padding:12px 18px;font-size:16px}
   .inner{padding:0 16px}
   .hero{height:100svh;min-height:560px}
   .hero .txt,.w .hero .txt{left:16px;right:16px;max-width:none}
@@ -554,12 +559,12 @@ footer{background:#0A0F1C;color:#7E8AA3;text-align:center;font-size:14px;padding
   function mTo(f){ cancelAnimationFrame(barAnim); var a=barF, t0=performance.now();
     (function s(t){ var k=Math.min(1,(t-t0)/450); k=1-Math.pow(1-k,3); barF=a+(f-a)*k; mApply(); if(k<1) barAnim=requestAnimationFrame(s); })(t0); }
   var dragging=false;
-  grab.addEventListener('pointerdown',function(e){ dragging=true; grab.setPointerCapture(e.pointerId); cancelAnimationFrame(barAnim); mtip.style.opacity=0; });
+  grab.addEventListener('pointerdown',function(e){ dragging=true; try{grab.setPointerCapture(e.pointerId);}catch(_){} cancelAnimationFrame(barAnim); mtip.style.opacity=0; });
   grab.addEventListener('pointermove',function(e){ if(!dragging) return; barF=Math.max(0,Math.min(1,e.clientY/innerHeight)); mSched(); });
   function up(){ if(!dragging) return; dragging=false; if(barF<0.12) mTo(0); else if(barF>0.88) mTo(1); }
   grab.addEventListener('pointerup',up); grab.addEventListener('pointercancel',up);
   addEventListener('scroll',mSched,{passive:true}); addEventListener('resize',function(){ if(mobile.matches) mApply(); else { C.style.clipPath=W.style.clipPath=''; apply(cur);} });
-  if(mobile.matches){ mApply(); setTimeout(function(){ mTo(0.36); setTimeout(function(){ mTo(0.5); },700); },1200); }   // покачнуть: «меня можно тянуть»
+  if(mobile.matches){ mApply(); setTimeout(function(){ mTo(0.36); setTimeout(function(){ mTo(0.5); },700); },1200); setTimeout(function(){ mtip.style.opacity=0; },7000); }   // покачнуть: «меня можно тянуть»
 
   // кнопки «в тепло / в холод»
   document.querySelectorAll('[data-go]').forEach(function(el){
