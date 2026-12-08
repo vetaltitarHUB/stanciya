@@ -285,6 +285,8 @@ footer{background:#0A0F1C;color:#7E8AA3;text-align:center;font-size:14px;padding
   .strip .ep,.strip .ep:nth-child(even){position:relative;top:auto;width:100%;margin:0 auto -34px}
   .strip .ep:last-child{margin-bottom:0}
 }
+
+@media (min-width:821px){ .col.w{align-self:start;position:sticky} }
 </style>
 </head>
 <body>
@@ -322,16 +324,22 @@ footer{background:#0A0F1C;color:#7E8AA3;text-align:center;font-size:14px;padding
       <div class="cap"><h3>Новый сосед</h3></div></article>
     <article class="ep"><div class="pic"><img src="img/k2_v2.jpg" alt="Из крана вместо воды свисает сосулька" loading="lazy"></div>
       <div class="cap"><h3>Бодрое утро с закаливания</h3></div></article>
+    <article class="ep"><div class="pic"><img src="img/k10_voda.jpg" alt="Влад несёт две баклажки воды по тёмной обледенелой лестнице с фонариком в зубах" loading="lazy"></div>
+      <div class="cap"><h3>Фитнес с баклажками</h3></div></article>
     <article class="ep"><div class="pic"><img src="img/k3_v2.jpg" alt="Влад пытается зарядить телефон от свечки, рыжий той-терьер в шапке смотрит скептически" loading="lazy"></div>
       <div class="cap"><h3>Гуглю, как зарядить от свечи</h3></div></article>
     <article class="ep"><div class="pic"><img src="img/k4_v2.jpg" alt="Влад в одеяле смотрит на выключенный компьютер, экран покрыт инеем" loading="lazy"></div>
       <div class="cap"><h3>Работа заморожена до весны</h3></div></article>
     <article class="ep"><div class="pic"><img src="img/k5_v2.jpg" alt="Влад варит макароны на туристической горелке, три той-терьера ждут на стуле" loading="lazy"></div>
       <div class="cap"><h3>Ужин при свечах</h3></div></article>
+    <article class="ep"><div class="pic"><img src="img/k9_holodilnik.jpg" alt="Влад греет руки в открытом холодильнике" loading="lazy"></div>
+      <div class="cap"><h3>В холодильнике теплее</h3></div></article>
     <article class="ep"><div class="pic"><img src="img/k6.jpg" alt="Влад в шапке делает вид, что работает за выключенным ноутбуком" loading="lazy"></div>
       <div class="cap"><h3>Удалёнка</h3></div></article>
     <article class="ep"><div class="pic"><img src="img/k7.jpg" alt="Новогодний стол при одной свече, салат в инее, шампанское с сосульками" loading="lazy"></div>
       <div class="cap"><h3>Новый год</h3></div></article>
+    <article class="ep"><div class="pic"><img src="img/k11_grelki.jpg" alt="Три той-терьера греют Влада в кровати" loading="lazy"></div>
+      <div class="cap"><h3>Грелки на лапках</h3></div></article>
     <article class="ep"><div class="pic"><img src="img/k8.jpg" alt="Влад спит в спальнике, рядом спит пингвин" loading="lazy"></div>
       <div class="cap"><h3>Спокойной ночи</h3></div></article>
   </div>
@@ -685,6 +693,16 @@ footer{background:#0A0F1C;color:#7E8AA3;text-align:center;font-size:14px;padding
   var t0=performance.now();
   (function idle(t){ if(touched||mobile.matches){ return; } cur=42+Math.sin((t-t0)/1000)*7; apply(cur); requestAnimationFrame(idle); })(t0);
   apply(42);
+})();
+</script>
+<script>
+/* тёплая сторона короче холодной: когда кончается — держим на экране её последний кадр, без пустоты */
+(function(){
+  var W=document.getElementById('colW'), C=document.getElementById('colC');
+  function fit(){ W.style.top=Math.min(0,innerHeight-W.offsetHeight)+'px'; W.style.minHeight='100vh'; }
+  addEventListener('resize',fit); addEventListener('load',fit);
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(W);
+  fit();
 })();
 </script>
 <!-- счётчик посетителей: каждый браузер считается 1 раз (abacus.jasoncameron.dev, бесплатно) -->
