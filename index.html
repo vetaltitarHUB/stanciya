@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Станция тепла и света</title>
-<meta name="description" content="Домашняя станция питания 24 В / 200 А·ч + APC 1100: свет, интернет, компьютер и электропростыня при отключениях. 12 000 грн.">
+<title>Домашний EcoFlow своими руками — 12 000 грн</title>
+<meta name="description" content="Домашний EcoFlow своими руками: 2 гелевых АКБ 12 В / 100 А·ч (2,4 кВт·ч) + ИБП APC 1100: свет, интернет, компьютер и электропростыня при отключениях. 12 000 грн.">
 <style>
 :root{
   --warm:#FFB347; --warm2:#FF7A1A; --cream:#FFF1D6; --wbg:#FFF8EC; --wtext:#2A1C10; --wmuted:#6B5440; --wline:#EAD9BF;
@@ -119,7 +119,7 @@ section{padding:80px 0}
 .ai-card img{border-radius:20px;box-shadow:0 20px 50px rgba(120,70,20,.25)}
 .seller{display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:center}
 .seller img{border-radius:20px;aspect-ratio:1;object-fit:cover;object-position:80% 18%}
-.player{position:relative;margin-top:30px;border-radius:22px;overflow:hidden;aspect-ratio:16/9;cursor:pointer;background:#000;box-shadow:0 24px 60px rgba(90,40,0,.35)}
+.player{position:relative;margin:30px auto 0;max-width:420px;border-radius:22px;overflow:hidden;aspect-ratio:9/16;cursor:pointer;background:#000;box-shadow:0 24px 60px rgba(90,40,0,.35)}
 .player img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:brightness(.72)}
 .player:hover img{transform:scale(1.04);filter:brightness(.85)}
 .player::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,8,0,.85),transparent 55%);pointer-events:none}
@@ -205,6 +205,7 @@ footer{background:#0A0F1C;color:#7E8AA3;text-align:center;font-size:14px;padding
   @keyframes fl{0%{opacity:0}40%{opacity:1}100%{opacity:0}}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 </style>
 </head>
 <body data-m="w">
@@ -272,7 +273,7 @@ footer{background:#0A0F1C;color:#7E8AA3;text-align:center;font-size:14px;padding
   <header class="hero">
     <img src="img/teplo.jpg" alt="Та же квартира со станцией: горит лампа, работает компьютер и роутер">
     <div class="txt">
-      <span class="tag">Осталась 1 штука</span>
+      <span class="tag">Домашний EcoFlow своими руками · осталась 1 штука</span>
       <h1>Свет, интернет и тепло, даже когда весь дом в темноте</h1>
       <p>Включили — и работает. Двое-трое суток интернета и 16 часов тёплой постели без единой розетки. Пока у соседей свечки, у вас обычный вечер.</p>
       <a class="btn btn-warm vid" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Смотреть видео сборки</a>
@@ -362,10 +363,10 @@ footer{background:#0A0F1C;color:#7E8AA3;text-align:center;font-size:14px;padding
     </div>
     <div class="inner">
       <div class="player" id="player" role="button" tabindex="0" aria-label="Смотреть видео: Влад показывает станцию, 3 минуты">
-        <img src="img/video_poster.jpg" alt="Кадр из видео: зарядка и аккумуляторы станции">
-        <span class="p-badge">● Живое видео · 3:01</span>
+        <img src="img/video_poster_v2.jpg" alt="Кадр из видео: Влад показывает домашнюю станцию">
+        <span class="p-badge">● Живое видео · 2:57</span>
         <span class="p-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="p-cap"><b>Смотрите, как она работает</b>Влад показывает сборку: что внутри, как заряжается, что можно подключать</span>
+        <span class="p-cap"><b>Домашний EcoFlow своими руками</b>Свет выключили, а компьютер работает. Влад показывает, что внутри и что можно подключать. Это самосборка, не заводской EcoFlow.</span>
         <span class="p-bar"><i></i></span>
       </div>
     </div>
@@ -458,13 +459,12 @@ footer{background:#0A0F1C;color:#7E8AA3;text-align:center;font-size:14px;padding
 
 <script>
 (function(){
-  var VIDEO_URL = "https://youtu.be/sIkb1E7sJA8";   // YouTube GTA6Neon, доступ по ссылке
   var TG_URL    = "https://t.me/ZYWOJ";
   // кнопки «Смотреть видео» ведут к плееру на странице
   document.querySelectorAll('.vid').forEach(function(a){ a.removeAttribute('target'); a.href='#player';
     a.addEventListener('click',function(e){ e.preventDefault(); var p=document.getElementById('player'); p.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(playVideo,700); }); });
-  function playVideo(){ var p=document.getElementById('player'); if(p.querySelector('iframe')) return;
-    p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/sIkb1E7sJA8?autoplay=1&rel=0" title="Видео: станция питания" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'; p.style.cursor='default'; }
+  function playVideo(){ var p=document.getElementById('player'); if(p.querySelector('video')) return;
+    p.innerHTML='<video src="video/ecoflow_svoimi_rukami.mp4" poster="img/video_poster_v2.jpg" controls autoplay playsinline preload="auto"></video>'; p.style.cursor='default'; }
   var pl=document.getElementById('player'); pl.addEventListener('click',playVideo); pl.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); playVideo(); } });
   document.querySelectorAll('.tg').forEach(function(a){ if(TG_URL!=="#") a.href=TG_URL; });
 
