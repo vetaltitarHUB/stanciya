@@ -91,7 +91,7 @@ section{padding:80px 0}
 
 /* ===== ТЕПЛО: продающая часть ===== */
 .w .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,16,0,.85) 0%,rgba(40,16,0,.25) 50%,transparent 70%)}
-.w .hero .txt{z-index:2;color:var(--cream);left:calc(35vw + 28px);max-width:430px;bottom:9%}
+.w .hero .txt{z-index:2;color:var(--cream);left:calc(15vw + 48px);max-width:620px;bottom:9%}
 .w .hero h1{font-size:clamp(30px,3.4vw,50px)}
 .w .tag{background:rgba(35,18,4,.9);border:1px solid #FFB347;color:#FFF1D6;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .price-pill{display:inline-block;margin-left:14px;font-size:16px;color:var(--cream)}
@@ -287,6 +287,12 @@ footer{background:#0A0F1C;color:#7E8AA3;text-align:center;font-size:14px;padding
 }
 
 @media (min-width:821px){ .col.w{align-self:start;position:sticky} }
+
+/* тёплый первый экран: текст под окном, с обводкой */
+@media (min-width:821px){
+  .w .hero h1{font-size:clamp(34px,3.8vw,58px);-webkit-text-stroke:2px rgba(40,16,0,.95);paint-order:stroke fill;text-shadow:0 3px 0 rgba(40,16,0,.9),0 6px 24px rgba(0,0,0,.6)}
+  .w .hero p{max-width:520px;-webkit-text-stroke:.6px rgba(40,16,0,.9);paint-order:stroke fill;text-shadow:0 1px 2px #281000,0 0 8px rgba(40,16,0,.95),0 2px 14px rgba(0,0,0,.8)}
+}
 </style>
 </head>
 <body>
