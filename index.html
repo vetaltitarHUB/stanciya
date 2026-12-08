@@ -661,5 +661,19 @@ footer{background:#0A0F1C;color:#7E8AA3;text-align:center;font-size:14px;padding
   apply(42);
 })();
 </script>
+<!-- счётчик посетителей: каждый браузер считается 1 раз (abacus.jasoncameron.dev, бесплатно) -->
+<div id="visits" title="Посетителей за всё время" style="position:fixed;right:10px;bottom:8px;z-index:45;font:600 12px/1 'Segoe UI',Arial,sans-serif;color:rgba(255,255,255,.75);background:rgba(0,0,0,.35);padding:4px 8px;border-radius:99px;pointer-events:none;opacity:0;transition:opacity .6s"></div>
+<script>
+(function(){
+  var NS='vetaltitarhub-stanciya', K='visits', el=document.getElementById('visits'), seen=false;
+  try{ seen=localStorage.getItem('st_seen')==='1'; }catch(e){}
+  var url='https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/'+NS+'/'+K;
+  fetch(url).then(function(r){return r.json();}).then(function(d){
+    if(typeof d.value!=='number') return;
+    if(!seen){ try{ localStorage.setItem('st_seen','1'); }catch(e){} }
+    el.textContent='👁 '+d.value; el.style.opacity=1;
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
